@@ -38,6 +38,8 @@ target_sources(
     components/EditWidget.hpp
     components/FlowFrame.cpp
     components/FlowFrame.hpp
+    components/FlowGridLayout.cpp
+    components/FlowGridLayout.hpp
     components/FlowLayout.cpp
     components/FlowLayout.hpp
     components/FocusList.cpp

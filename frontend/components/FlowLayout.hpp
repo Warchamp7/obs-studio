@@ -30,9 +30,11 @@ public:
 	QSize sizeHint() const override;
 	QLayoutItem *takeAt(int index) override;
 
-private:
+protected:
 	int doLayout(const QRect &rect, bool testOnly) const;
 	int smartSpacing(QStyle::PixelMetric pm) const;
+
+	QSize minimumItemSize() const;
 
 	QList<QLayoutItem *> itemList;
 	int m_hSpace;

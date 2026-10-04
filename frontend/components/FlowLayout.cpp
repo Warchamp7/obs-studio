@@ -101,10 +101,7 @@ QSize FlowLayout::sizeHint() const
 
 QSize FlowLayout::minimumSize() const
 {
-	QSize size;
-	for (const QLayoutItem *item : std::as_const(itemList)) {
-		size = size.expandedTo(item->minimumSize());
-	}
+	QSize size = minimumItemSize();
 
 	const QMargins margins = contentsMargins();
 	size += QSize(margins.left() + margins.right(), margins.top() + margins.bottom());
@@ -167,4 +164,14 @@ int FlowLayout::smartSpacing(QStyle::PixelMetric pm) const
 	} else {
 		return static_cast<QLayout *>(parent)->spacing();
 	}
+}
+
+QSize FlowLayout::minimumItemSize() const
+{
+	QSize size;
+	for (const QLayoutItem *item : std::as_const(itemList)) {
+		size = size.expandedTo(item->minimumSize());
+	}
+
+	return size;
 }
