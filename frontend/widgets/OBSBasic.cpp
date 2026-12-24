@@ -27,6 +27,7 @@
 
 #include <obs-module.h>
 
+#include <components/FlowGridLayout.hpp>
 #ifdef YOUTUBE_ENABLED
 #include <docks/YouTubeAppDock.hpp>
 #endif
@@ -1268,6 +1269,25 @@ void OBSBasic::OBSInit()
 	}
 
 	App()->handlePluginLoadState();
+
+	QWidget *testWindow = new QWidget();
+	testWindow->show();
+
+	auto *flowGridLayout = new FlowGridLayout();
+	testWindow->setLayout(flowGridLayout);
+
+	for (int i = 0; i < 20; i++) {
+		QFrame *entry = new QFrame{};
+		QLabel *label = new QLabel{QString("Button %1").arg(i + 1)};
+
+		entry->setLayout(new QHBoxLayout{});
+		entry->layout()->addWidget(label);
+		entry->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+		if (i == 5) {
+			label->setMinimumWidth(180);
+		}
+		testWindow->layout()->addWidget(entry);
+	}
 }
 
 void OBSBasic::OnFirstLoad()
